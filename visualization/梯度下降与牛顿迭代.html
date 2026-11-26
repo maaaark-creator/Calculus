@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f4">
+  <title>梯度下降与牛顿迭代</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f3f6f4;
+      --surface: #fff;
+      --ink: #1c2e2c;
+      --muted: #52655f;
+      --border: #d8e2dc;
+      --accent: #165e50;
+      --gradient: #087665;
+      --newton: #a24522;
+      --font: Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      --math: "STIX Two Text", "Cambria Math", Georgia, serif;
+      --numbers: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--background); font: 15px/1.6 var(--font); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    h1, h2, p, figure, dl, dd, fieldset { margin: 0; }
+    h2 { font-size: 17px; font-weight: 650; line-height: 1.4; }
+    .page { width: min(1130px, calc(100% - 48px)); margin: 0 auto; }
+    .page-header { padding: 30px 0 22px; }
+    h1 { margin: 0 0 5px; font-size: 36px; line-height: 1.25; font-weight: 700; }
+    .page-header p { color: var(--muted); }
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .plot-panel { min-width: 0; padding: 19px 20px 12px; }
+    .plot-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 8px; }
+    .loss-formula { font: 19px/1.4 var(--math); }
+    .plot { display: block; width: 100%; height: 329px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 1px; color: var(--muted); font-size: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { display: inline-block; width: 19px; border-top: 2px solid #2a3e43; }
+    .swatch.tangent { border-top: 2px dashed var(--gradient); }
+    .swatch.quadratic { border-top: 2px dotted var(--newton); }
+    .dot { width: 8px; height: 8px; flex: 0 0 8px; border: 1.5px solid currentColor; border-radius: 50%; }
+    .dot.filled { background: currentColor; }
+    .settings { display: flex; flex-direction: column; gap: 14px; padding: 19px 20px; border-left: 1px solid var(--border); }
+    .settings h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .step-count { font: 12px/1.4 var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
+    fieldset { min-width: 0; padding: 0; border: 0; }
+    legend { padding: 0; margin-bottom: 4px; font-weight: 550; }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+    .segmented label { position: relative; cursor: pointer; }
+    .segmented input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .segmented span { display: block; padding: 5px 8px; border-radius: 4px; text-align: center; font-size: 14px; }
+    .segmented input:checked + span { background: var(--surface); color: var(--accent); font-weight: 650; box-shadow: 0 1px 3px #1c2e2c25; }
+    .segmented input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .range-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .range-label output { color: var(--accent); font: 14px/1.4 var(--numbers); min-width: 5ch; text-align: right; }
+    input[type="range"] { display: block; width: 100%; height: 24px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
+    .toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 7px; margin-top: auto; }
+    .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--ink); white-space: nowrap; font-size: 14px; font-weight: 600; }
+    .actions button:hover:not(:disabled) { background: #edf4ef; }
+    .actions .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .actions .primary:hover:not(:disabled) { background: #114b40; }
+    .actions svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #play[aria-pressed="true"] .play-icon, #play[aria-pressed="false"] .pause-icon { display: none; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .method { --method: var(--gradient); min-width: 0; padding: 15px 19px; border: 1px solid var(--border); border-top: 2px solid var(--method); border-radius: 8px; background: var(--surface); }
+    .method.newton { --method: var(--newton); }
+    .method h2 { color: var(--method); }
+    .method-header { display: flex; gap: 4px 18px; justify-content: space-between; align-items: center; flex-wrap: wrap; min-height: 50px; }
+    .equation { white-space: nowrap; font: 21px/1.3 var(--math); }
+    .equation sub { font-size: .65em; }
+    .fraction { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; font-size: .88em; line-height: 1.05; }
+    .fraction span { padding: 1px 5px; }
+    .fraction span:first-child { border-bottom: 1px solid currentColor; }
+    .method-description { margin: 3px 0 9px; color: var(--muted); font-size: 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; padding: 9px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .metrics div { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .metrics dt { color: var(--muted); font-size: 12px; }
+    .metrics dd { font: 15px/1.6 var(--numbers); overflow-wrap: anywhere; }
+    .metrics .next { color: var(--method); font-weight: 600; }
+    .method-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .method-footer output { font-family: var(--numbers); }
+    .method-status[data-attention="true"] { color: #983817; font-weight: 600; }
+    .context { max-width: 860px; margin: 26px 0 34px; }
+    .context p { margin-top: 7px; color: var(--muted); }
+    .context a { color: var(--accent); text-underline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (max-width: 810px) {
+      .workbench { grid-template-columns: minmax(0, 1fr); }
+      .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; border-left: 0; border-top: 1px solid var(--border); }
+      .settings h2, .settings fieldset { grid-column: 1 / -1; }
+      .actions { margin-top: 0; }
+      .method-header { align-content: center; min-height: 69px; }
+    }
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 24px); }
+      .page-header { padding: 22px 0 16px; }
+      h1 { font-size: 27px; }
+      .plot-panel, .settings, .method { padding-left: 12px; padding-right: 12px; }
+      .plot { height: 288px; }
+      .settings { gap: 12px; }
+      .toggle, .actions { grid-column: 1 / -1; }
+      .actions { grid-template-columns: 1fr 1fr 44px; }
+      .actions button { min-height: 44px; }
+      .comparison { grid-template-columns: 1fr; gap: 10px; }
+      .method-header { min-height: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page page-header">
+    <h1>梯度下降与牛顿迭代</h1>
+    <p>从同一个起点出发，比较学习率和二阶导数怎样决定每一步。</p>
+  </header>
+
+  <main class="page">
+    <div class="workbench">
+      <section class="plot-panel" aria-labelledby="plot-title">
+        <div class="plot-header">
+          <h2 id="plot-title">损失曲线</h2>
+          <p class="loss-formula" id="loss-formula">L(x) = x⁴/4 + x²/2</p>
+        </div>
+        <figure>
+          <canvas class="plot" id="plot" role="img" aria-label="横轴为参数 x，纵轴为损失。图下方的两行箭头比较每种方法的更新方向和幅度。两种方法的数值列在图表下方。"></canvas>
+          <figcaption class="legend">
+            <span><i class="swatch" aria-hidden="true"></i>损失函数</span>
+            <span class="model-legend"><i class="swatch tangent" aria-hidden="true"></i>梯度下降的切线</span>
+            <span class="model-legend"><i class="swatch quadratic" aria-hidden="true"></i>牛顿法的二次近似</span>
+            <span><i class="dot filled" aria-hidden="true"></i>当前点</span>
+            <span><i class="dot" aria-hidden="true"></i>下一步</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">迭代设置 <span class="step-count" id="step-count">第 0 步</span></h2>
+        <fieldset>
+          <legend>损失函数</legend>
+          <div class="segmented">
+            <label><input type="radio" name="loss" value="quartic" checked><span>非二次</span></label>
+            <label><input type="radio" name="loss" value="quadratic"><span>二次</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <div class="range-label"><label for="start">起点 x₀</label><output id="start-value" for="start">2.00</output></div>
+          <input id="start" type="range" min="-2.5" max="2.5" step="0.05" value="2">
+        </div>
+        <div>
+          <div class="range-label"><label for="rate">梯度下降学习率 η</label><output id="rate-value" for="rate">0.05</output></div>
+          <input id="rate" type="range" min="0.01" max="1" step="0.01" value="0.05">
+        </div>
+        <label class="toggle"><input id="show-models" type="checkbox" checked>显示局部近似</label>
+        <div class="actions">
+          <button type="button" id="advance" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20 14 12 6 4Z"/><path d="M18 4v16"/></svg>单步</button>
+          <button type="button" id="play" aria-pressed="false">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 14 9-14 9z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>
+            <span id="play-label">播放</span>
+          </button>
+          <button type="button" id="reset" aria-label="重置到起点" title="重置到起点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 9 9 9.75 9.75 0 0 1-6.74-2.74L3 15"/><path d="M3 21v-6h6"/></svg></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="comparison" aria-label="更新公式与实时数值">
+      <article class="method">
+        <div class="method-header">
+          <h2>梯度下降</h2>
+          <p class="equation">x<sub>k+1</sub> = x<sub>k</sub> − ηL′(x<sub>k</sub>)</p>
+        </div>
+        <p class="method-description">沿当前点的负梯度方向走，学习率 η 缩放这一步。</p>
+        <dl class="metrics">
+          <div><dt>当前 xₖ</dt><dd id="gradient-x"></dd></div>
+          <div><dt>下一步 xₖ₊₁</dt><dd class="next" id="gradient-next"></dd></div>
+          <div><dt>斜率 L′(xₖ)</dt><dd id="gradient-slope"></dd></div>
+          <div><dt>位移 Δx</dt><dd id="gradient-delta"></dd></div>
+        </dl>
+        <div class="method-footer"><span>损失 <output id="gradient-loss"></output></span><span class="method-status" id="gradient-status"></span></div>
+      </article>
+      <article class="method newton">
+        <div class="method-header">
+          <h2>牛顿法</h2>
+          <p class="equation">x<sub>k+1</sub> = x<sub>k</sub> − <span class="fraction"><span>L′(x<sub>k</sub>)</span><span>L″(x<sub>k</sub>)</span></span></p>
+        </div>
+        <p class="method-description">对 L′(x) = 0 做牛顿迭代，走到局部抛物线的最低点。</p>
+        <dl class="metrics">
+          <div><dt>当前 xₖ</dt><dd id="newton-x"></dd></div>
+          <div><dt>下一步 xₖ₊₁</dt><dd class="next" id="newton-next"></dd></div>
+          <div><dt>斜率 L′(xₖ)</dt><dd id="newton-slope"></dd></div>
+          <div><dt>二阶导数</dt><dd id="newton-second"></dd></div>
+        </dl>
+        <div class="method-footer"><span>损失 <output id="newton-loss"></output></span><span class="method-status" id="newton-status"></span></div>
+      </article>
+    </section>
+
+    <section class="context" aria-labelledby="context-title">
+      <h2 id="context-title">深度学习里会用牛顿法吗？</h2>
+      <p>会。例如，深层神经网络训练中已有使用 Hessian-free 优化的研究。这类方法利用二阶信息近似求解更新方向。<a href="https://icml.cc/2010/papers/458.pdf">Martens，ICML 2010</a></p>
+      <p>参数很多时，直接构造 Hessian 矩阵并求解牛顿步的开销很高。实际训练中常见的 SGD、Adam 等优化器只需要一阶梯度。<a href="https://arxiv.org/abs/1412.6980">Adam 论文</a></p>
+    </section>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+
+  <script>
+    'use strict';
+
+    const losses = {
+      quartic: {
+        label: 'L(x) = x⁴/4 + x²/2',
+        baseHeight: 12,
+        value: x => x ** 4 / 4 + x ** 2 / 2,
+        slope: x => x ** 3 + x,
+        second: x => 3 * x ** 2 + 1
+      },
+      quadratic: {
+        label: 'L(x) = x²/2',
+        baseHeight: 4,
+        value: x => x ** 2 / 2,
+        slope: x => x,
+        second: () => 1
+      }
+    };
+    const methods = [
+      { id: 'gradient', label: '梯度', color: '#087665', dash: [6, 4], step: (slope, second, rate) => -rate * slope },
+      { id: 'newton', label: '牛顿', color: '#a24522', dash: [2, 4], step: (slope, second) => -slope / second }
+    ];
+    const tolerance = 0.005;
+    const plotLimit = 4;
+    const byId = id => document.getElementById(id);
+    const start = byId('start');
+    const rate = byId('rate');
+    const showModels = byId('show-models');
+    const advanceButton = byId('advance');
+    const playButton = byId('play');
+    const canvas = byId('plot');
+    const ctx = canvas.getContext('2d');
+    let loss = losses.quartic;
+    let positions = {};
+    let stepCount = 0;
+    let timer = null;
+
+    function format(value, digits = 3) {
+      const rounded = Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value;
+      return rounded.toFixed(digits).replace('-', '−');
+    }
+
+    function readSteps() {
+      return methods.map(method => {
+        const x = positions[method.id];
+        const value = loss.value(x);
+        const slope = loss.slope(x);
+        const second = loss.second(x);
+        const delta = method.step(slope, second, rate.valueAsNumber);
+        const stopped = Math.abs(x) <= tolerance || Math.abs(x) > plotLimit;
+        const next = stopped ? null : x + delta;
+        const nextValue = stopped ? null : loss.value(next);
+        const oscillates = next !== null && Math.abs(next + x) < 1e-12;
+        return { method, x, value, slope, second, delta, next, nextValue, oscillates };
+      });
+    }
+
+    function updateReadout(row) {
+      const { method, x, value, slope, second, delta, next, nextValue, oscillates } = row;
+      const field = name => byId(`${method.id}-${name}`);
+      field('x').textContent = format(x);
+      field('next').textContent = next === null ? '—' : format(next);
+      field('slope').textContent = format(slope);
+      if (method.id === 'newton') field('second').textContent = format(second);
+      else field('delta').textContent = next === null ? '—' : format(delta);
+      field('loss').textContent = next === null ? format(value) : `${format(value)} → ${format(nextValue)}`;
+
+      let status = '';
+      if (Math.abs(x) <= tolerance) status = x === 0 ? '已到达最小值' : '已接近最小值';
+      else if (Math.abs(x) > plotLimit) status = '已超出图示范围';
+      else if (Math.abs(next) > plotLimit) status = '下一步超出图示范围';
+      else if (oscillates) status = '等幅振荡';
+      else if (nextValue > value) status = '下一步损失增大';
+      field('status').textContent = status;
+      field('status').dataset.attention = String(Math.abs(x) > tolerance && status !== '');
+    }
+
+    function render() {
+      const rows = readSteps();
+      byId('loss-formula').textContent = loss.label;
+      byId('step-count').textContent = `第 ${stepCount} 步`;
+      byId('start-value').textContent = format(start.valueAsNumber, 2);
+      byId('rate-value').textContent = format(rate.valueAsNumber, 2);
+      byId('play-label').textContent = timer === null ? '播放' : '暂停';
+      playButton.setAttribute('aria-pressed', String(timer !== null));
+      playButton.disabled = rows.every(row => row.next === null);
+      advanceButton.disabled = timer !== null || playButton.disabled;
+      document.querySelectorAll('.model-legend').forEach(label => {
+        label.style.visibility = showModels.checked ? 'visible' : 'hidden';
+      });
+      rows.forEach(updateReadout);
+      drawPlot(rows);
+    }
+
+    function pause() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function reset() {
+      pause();
+      stepCount = 0;
+      positions = Object.fromEntries(methods.map(method => [method.id, start.valueAsNumber]));
+      render();
+    }
+
+    function advance() {
+      const rows = readSteps();
+      for (const row of rows) {
+        if (row.next !== null) positions[row.method.id] = row.next;
+      }
+      stepCount += 1;
+      if (readSteps().every(row => row.next === null || row.oscillates)) pause();
+      render();
+      byId('announcement').textContent = `第 ${stepCount} 步。梯度下降 x 为 ${format(positions.gradient)}，牛顿法 x 为 ${format(positions.newton)}。`;
+    }
+
+    function drawPlot(rows) {
+      if (!ctx) return;
+      const { width, height } = canvas.getBoundingClientRect();
+      if (width === 0 || height === 0) return;
+      const density = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelsWide = Math.round(width * density);
+      const pixelsHigh = Math.round(height * density);
+      if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) {
+        canvas.width = pixelsWide;
+        canvas.height = pixelsHigh;
+      }
+      ctx.setTransform(density, 0, 0, density, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const left = 38;
+      const right = width - 16;
+      const top = 18;
+      const bottom = height - 66;
+      const visible = x => x !== null && Math.abs(x) <= plotLimit;
+      const plotted = rows.flatMap(row => [row.x, row.next]).filter(visible);
+      const xExtent = plotted.some(x => Math.abs(x) > 3) ? 4.25 : 3.25;
+      const targetHeight = Math.max(loss.baseHeight, ...plotted.map(x => 1.2 * loss.value(x)));
+      const yTick = [1, 2, 3, 5, 10, 20, 25].find(tick => tick * 4 >= targetHeight);
+      const xTo = x => left + (x + xExtent) / (2 * xExtent) * (right - left);
+      const yTo = y => bottom - y / (4 * yTick) * (bottom - top);
+      const clampX = x => Math.max(-xExtent, Math.min(xExtent, x));
+
+      function line(x1, y1, x2, y2, color, weight = 1) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = weight;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      function trace(fn, from, to, color, weight, dash = []) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = weight;
+        ctx.setLineDash(dash);
+        ctx.moveTo(xTo(from), yTo(fn(from)));
+        for (let sample = 1; sample <= 140; sample += 1) {
+          const x = from + (to - from) * sample / 140;
+          ctx.lineTo(xTo(x), yTo(fn(x)));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function point(x, y, method, filled) {
+        const px = xTo(x);
+        const py = yTo(y);
+        const diamond = method.id === 'newton';
+        const radius = diamond ? 5.2 : 7.6;
+        ctx.beginPath();
+        if (diamond) {
+          ctx.moveTo(px, py - radius);
+          ctx.lineTo(px + radius, py);
+          ctx.lineTo(px, py + radius);
+          ctx.lineTo(px - radius, py);
+          ctx.closePath();
+        } else {
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = filled ? method.color : '#fff';
+        ctx.strokeStyle = filled ? '#fff' : method.color;
+        ctx.lineWidth = filled ? 1.5 : 1.8;
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.font = '11px Inter, "Microsoft YaHei UI", system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right';
+      for (let tick = 0; tick <= 4; tick += 1) {
+        const y = tick * yTick;
+        line(left, yTo(y), right, yTo(y), tick === 0 ? '#a7bbb2' : '#e5ede8');
+        ctx.fillStyle = '#52655f';
+        ctx.fillText(y, left - 7, yTo(y));
+      }
+      ctx.textAlign = 'center';
+      for (let x = -Math.floor(xExtent); x <= xExtent; x += 1) {
+        line(xTo(x), top, xTo(x), bottom, x === 0 ? '#b4c6be' : '#e5ede8');
+        ctx.fillText(format(x, 0), xTo(x), bottom + 13);
+      }
+      ctx.font = 'italic 13px "Cambria Math", Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('L(x)', left, 7);
+      ctx.fillText('x', right + 5, bottom + 13);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left - 1, top - 1, right - left + 2, bottom - top + 9);
+      ctx.clip();
+      trace(loss.value, -xExtent, xExtent, '#2a3e43', 2.3);
+      if (showModels.checked) {
+        for (const row of rows) {
+          if (row.next === null) continue;
+          const { method, x, value, slope, second } = row;
+          const coefficient = method.id === 'newton' ? second / 2 : 0;
+          const approximate = at => value + slope * (at - x) + coefficient * (at - x) ** 2;
+          const extent = coefficient === 0 ? 0.88 : 1.22;
+          trace(approximate, clampX(x - extent), clampX(x + extent), method.color, 1.8, method.dash);
+          if (coefficient > 0 && visible(row.next)) {
+            const px = xTo(row.next);
+            const vertexY = yTo(approximate(row.next));
+            const lossY = yTo(row.nextValue);
+            if (Math.abs(vertexY - lossY) > 7) {
+              ctx.setLineDash([2, 3]);
+              line(px, vertexY, px, lossY, method.color);
+              ctx.setLineDash([]);
+            }
+          }
+        }
+      }
+      for (const row of rows) {
+        if (visible(row.next)) point(row.next, row.nextValue, row.method, false);
+      }
+      for (const row of rows) {
+        if (visible(row.x)) point(row.x, row.value, row.method, true);
+      }
+      ctx.restore();
+
+      ctx.font = '11px Inter, "Microsoft YaHei UI", system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      rows.forEach((row, index) => {
+        const y = bottom + 34 + index * 21;
+        ctx.fillStyle = row.method.color;
+        ctx.fillText(row.method.label, 0, y);
+        line(left, y, right, y, '#e5ede8');
+        if (!visible(row.x)) return;
+        const from = xTo(row.x);
+        ctx.beginPath();
+        ctx.arc(from, y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        if (row.next === null) return;
+        const to = xTo(clampX(row.next));
+        const direction = Math.sign(to - from);
+        line(from, y, to, y, row.method.color, 2);
+        if (Math.abs(to - from) >= 8) {
+          line(to - direction * 6, y - 4, to, y, row.method.color, 2);
+          line(to - direction * 6, y + 4, to, y, row.method.color, 2);
+        }
+      });
+    }
+
+    document.querySelectorAll('input[name="loss"]').forEach(option => {
+      option.addEventListener('change', () => {
+        loss = losses[option.value];
+        reset();
+      });
+    });
+    start.addEventListener('input', reset);
+    rate.addEventListener('input', () => {
+      pause();
+      render();
+    });
+    showModels.addEventListener('change', render);
+    advanceButton.addEventListener('click', advance);
+    byId('reset').addEventListener('click', reset);
+    playButton.addEventListener('click', () => {
+      if (timer !== null) {
+        pause();
+        render();
+      } else {
+        timer = setInterval(advance, 480);
+        advance();
+      }
+    });
+    reset();
+    new ResizeObserver(() => drawPlot(readSteps())).observe(canvas);
+  </script>
+</body>
+</html>
