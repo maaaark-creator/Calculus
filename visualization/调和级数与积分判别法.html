@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调和级数为什么发散？ · 积分判别法</title>
+<style>
+:root {
+  color-scheme:light;
+  --foreground:#152f3d; --background:#fff; --soft:#56707c;
+  --viz-series-1:#1896ac; --viz-series-2:#e58939;
+  --cool:#066f87; --warm:#b35616; --line:#d5e2e7;
+  --math:'Cambria Math',Cambria,'Times New Roman',math;
+  --body:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--foreground); background:var(--background); font:16px/1.65 var(--body); -webkit-font-smoothing:antialiased }
+main { width:100%; max-width:1490px; margin:auto; padding:clamp(18px,2.7vw,44px) clamp(18px,4.4vw,66px) clamp(22px,2.9vw,54px) }
+header { display:flex; align-items:center; justify-content:space-between; gap:15px 40px; padding-bottom:clamp(16px,1.7vw,28px); border-bottom:1px solid var(--line) }
+h1,h2,h3,p {margin:0}
+h1 { font-size:clamp(26px,2.92vw,44px); font-weight:750; letter-spacing:.01em; line-height:1.35 }
+.terms { color:var(--warm); font-size:clamp(21px,1.96vw,30px); margin-right:4px; line-height:1.05 }
+math { font-family:var(--math); font-size:1em; font-weight:400; margin:0; }
+.body {display:grid;grid-template-columns:minmax(0,1.95fr) minmax(324px,1fr); gap:clamp(28px,3.5vw,60px);align-items:center;margin:clamp(24px,2.2vw,33px) 0}
+.figure {min-width:0}
+.ha-title {display:none}
+#harmonic-lower-bound { --viz-series-1:#1499b0; --viz-series-2:#ed8d3e }
+#harmonic-lower-bound .ha-plot {font-family:var(--body)}
+#harmonic-lower-bound svg .ha-hit {cursor:crosshair}
+.sr-only {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.ha-tools {display:flex;align-items:center;gap:24px;padding:10px 14px 1px 4px}
+.ha-tools label {display:block;flex:1;min-width:0;font-size:15px}
+.ha-tools .ha-count {font-size:18px;color:var(--warm);padding-left:4px;font-family:Cambria,serif}
+.ha-span {color:var(--soft);font-size:14px}
+input[type=range] {display:block;width:100%;margin:6px 0 0;height:25px;accent-color:var(--cool);cursor:ew-resize}
+button {font:600 15px/1.3 var(--body);min-height:44px;padding:10px 18px;white-space:nowrap;border-radius:7px;cursor:pointer;color:white;background:var(--cool);border:0}
+button:hover {background:#095669}
+input:focus-visible,button:focus-visible {outline:3px solid #63bede;outline-offset:3px}
+.proof {padding-left:clamp(20px,2.7vw,44px);border-left:1px solid var(--line)}
+.point + .point {margin-top:clamp(23px,2.2vw,36px);padding-top:clamp(19px,2vw,32px);border-top:1px solid var(--line)}
+.point h2 {display:flex;align-items:center;gap:.48em;font-size:clamp(18px,1.55vw,24px);font-weight:690;line-height:1.45}
+.point h2 svg {width:1.23em;height:1.23em;flex:none;stroke-width:1.9;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.point p {margin-top:.68em;font-size:clamp(15px,1.26vw,19px);line-height:1.78;color:#304e5f}
+.point p math {font-size:1.13em}
+.point .equation {display:flex;align-items:center;justify-content:flex-start;margin-top:17px;font-size:clamp(19px,1.7vw,26px);line-height:1.22;white-space:nowrap}
+.point .equation .number {color:var(--soft);font-size:.79em;font-family:var(--math);margin-left:.7em}
+.mathtext {font-family:var(--math);font-size:1.09em;white-space:nowrap}
+.warm {color:var(--warm)}.cool {color:var(--cool)}
+.result {background:#eef6f8;display:flex;justify-content:space-evenly;align-items:center;gap:24px;padding:20px clamp(20px,2.8vw,46px);border-radius:10px}
+.conclusion {display:flex;align-items:center;gap:.5em;font-size:clamp(20px,1.93vw,30px);white-space:nowrap}
+.verdict {font-size:clamp(18px,1.62vw,25px);font-weight:650;white-space:nowrap}
+.result .implication {color:var(--soft);font-family:var(--math);font-size:1.35em;font-weight:400;margin-right:14px;vertical-align:-.055em}
+.slideshow .ha-tools {display:none}
+.slideshow main {max-width:none;padding:29px 60px 30px;min-height:810px;display:flex;flex-direction:column}
+.slideshow .body {flex:1;grid-template-columns:1.93fr 1fr;gap:44px;margin:16px 0}
+.slideshow .proof {padding-left:36px}
+.slideshow .point p {font-size:19px;line-height:1.7}
+.slideshow .point + .point {padding-top:22px;margin-top:24px}
+.slideshow .point h2 {font-size:24px}
+.slideshow .point .equation {font-size:25px;margin-top:14px}
+.slideshow .result {padding:17px 34px}
+.slideshow .conclusion {font-size:30px}
+.slideshow .verdict {font-size:27px}
+.slideshow .terms {font-size:29px}
+.tends {display:inline-flex;align-items:center;position:relative;width:2.5em;height:1em;margin:0 .12em;font-family:var(--math)}
+.tends:before {content:'';display:block;width:100%;height:.055em;background:currentColor}
+.tends:after {content:'';position:absolute;width:.28em;height:.28em;right:.035em;top:50%;border-right:.055em solid currentColor;border-top:.055em solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.tends span {position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.68em}
+.point h2 span {flex:none}
+.point .equation {flex-wrap:wrap;row-gap:8px}
+.point .equation math {max-width:100%}
+@media(max-width:1000px) {
+  main {padding:24px 28px}
+  .body {grid-template-columns:minmax(0,1.72fr) minmax(290px,1fr);gap:22px}
+  .point .equation {font-size:19px}
+  .point h2 {font-size:17px}
+  .ha-tools {padding-right:0;gap:12px}
+}
+@media(max-width:830px) {
+  main {max-width:780px;padding:22px 24px}
+  .body {display:block;margin:22px 0}
+  .proof {display:grid;grid-template-columns:1fr 1fr;gap:28px;border:none;padding:24px 0 0;margin-top:24px;border-top:1px solid var(--line)}
+  .point + .point {padding:0;margin:0;border:none}
+  .point h2 {font-size:18px}
+  .result {gap:12px;flex-wrap:wrap;padding:18px 12px}
+  .point .equation {font-size:21px}
+  .terms {font-size:19px}
+  .conclusion {font-size:22px}
+  .verdict {font-size:19px}
+}
+@media(max-width:660px) {
+  header {flex-wrap:wrap;gap:12px;justify-content:center;padding-bottom:16px}
+  h1 {font-size:clamp(21px,6vw,29px)}
+  main {padding:18px 14px}
+  .body {margin:16px 0 24px}
+  .proof {display:block;margin-top:16px;padding:18px 6px 0}
+  .point + .point {margin-top:24px}
+  .point h2 {font-size:18px}
+  .point .equation {font-size:21px;margin-top:14px}
+  .ha-tools {padding-left:2px;gap:10px;flex-wrap:wrap;padding-top:2px}
+  .ha-span {font-size:12px}
+  .ha-tools label {font-size:14px}
+  .ha-tools .ha-count {font-size:16px}
+  button {font-size:14px;padding:8px 12px}
+  input[type=range] {margin:0;height:36px}
+  .conclusion {font-size:clamp(16px,4.85vw,22px);gap:5px;flex-wrap:wrap;justify-content:center}
+  .verdict {flex-basis:100%;text-align:center}
+  .result {padding:16px 5px}
+  .implication {display:none}
+  .terms {font-size:20px}
+}
+@media(max-width:386px){
+  .ha-tools {display:block;padding:0}
+  .ha-tools button {width:100%;min-height:36px;margin-top:4px}
+  .conclusion {font-size:17px}
+  .conclusion .sumExpand {display:none}
+  .conclusion .short {display:inline}
+}
+@media(min-width:387px){.conclusion .short{display:none}}
+@media print {
+  @page {size:landscape;margin:10mm}
+  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ha-tools {display:none}
+  main {padding:5px;max-width:none}
+  .body {margin:18px 0;gap:22px;display:grid;grid-template-columns:1.9fr 1fr}
+  .proof {display:block;border-left:1px solid var(--line);padding:0 0 0 20px;margin:0;border-top:0}
+  .point + .point {margin-top:24px}
+  .point p {font-size:14px}
+  h1 {font-size:30px}
+  .result {padding:14px 10px}
+}
+</style>
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).has('slide')) document.documentElement.classList.add('slideshow');</script>
+<main>
+  <header>
+    <h1>调和级数为什么发散？</h1>
+    <div class="terms" aria-label="1 加二分之一，加三分之一，依次加到 n 分之一，再继续求和">
+      <math display="block"><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mo>⋯</mo><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>+</mo><mo>⋯</mo></math>
+    </div>
+  </header>
+  <div class="body">
+    <div class="figure">
+      <section id="harmonic-lower-bound" lang="zh-CN">
+  <style>
+    #harmonic-lower-bound {
+      --ha-sum:var(--viz-series-2); --ha-int:var(--viz-series-1);
+      --ha-ink:color-mix(in srgb,var(--foreground) 80%,var(--background));
+      --ha-sub:color-mix(in srgb,var(--foreground) 66%,var(--background));
+      --ha-r:color-mix(in srgb,var(--ha-sum) 66%,var(--foreground));
+      --ha-b:color-mix(in srgb,var(--ha-int) 66%,var(--foreground));
+      --ha-serif:Cambria,'Times New Roman',serif;
+      min-width:0; color:var(--foreground); font-variant-numeric:tabular-nums;
+    }
+    #harmonic-lower-bound .ha-title {margin:0 62px 4px 0;line-height:1.45}
+    #harmonic-lower-bound .ha-plot {display:block;width:100%;overflow:visible}
+    #harmonic-lower-bound .ha-plot text {user-select:none;pointer-events:none}
+    #harmonic-lower-bound .ha-plot :is(path,line,polyline,circle) {pointer-events:none}
+    #harmonic-lower-bound .ha-plot .ha-hit:hover {fill:var(--ha-sum);fill-opacity:.09}
+    #harmonic-lower-bound .ha-tools {margin-top:8px}
+    #harmonic-lower-bound .ha-value {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+    #harmonic-lower-bound .ha-value output {font-weight:500}
+  </style>
+  <h3 class="ha-title">调和级数与积分的面积比较</h3>
+  <svg class="ha-plot" role="img" aria-label="各矩形以左端点处的函数值为高，覆盖了曲线下的面积。"></svg>
+  <div class="ha-tools">
+    <label class="form-label" for="harmonic-n">
+      <span class="ha-value"><span>项数 <output class="tabular-nums ha-count" for="harmonic-n">n = 7</output></span><span class="text-muted ha-span">积分区间 [1, 8]</span></span>
+      <input id="harmonic-n" class="form-range" type="range" min="1" max="31" value="7" step="1" aria-label="调和级数的项数">
+    </label><button id="twice" type="button">上限翻倍</button>
+    <span class="sr-only ha-reading" aria-live="polite"></span>
+  </div>
+  <script>
+  (() => {
+    const root = document.getElementById('harmonic-lower-bound');
+    const svg = root.querySelector('.ha-plot');
+    const knob = root.querySelector('#harmonic-n');
+    const sub = n => String(n).replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[+d]);
+    const totals = [0];
+    for (let i=1; i<=31; i++) totals.push(totals[i-1]+1/i);
+    const power = n => (n & (n-1)) === 0;
+    knob.value = 7;
+    let lastWidth = 0;
+    function draw() {
+      const w = Math.floor(svg.getBoundingClientRect().width);
+      if (!w) return;
+      lastWidth=w;
+      const n=knob.valueAsNumber, end=n+1, area=Math.log(end), sum=totals[n];
+      const small=w<475, s=Math.min(1.38,Math.max(.91,w/680));
+      const serif='var(--ha-serif)', sans='inherit';
+      const ink='var(--ha-ink)', muted='var(--ha-sub)', bg='var(--background)';
+      const blue='var(--ha-b)', red='var(--ha-r)', water='var(--ha-int)', amber='var(--ha-sum)';
+      const y1=56*s, unitY=Math.max(202,Math.round(246*s));
+      const zero=y1+unitY, height=Math.ceil(zero+74*s);
+      const x0=small?25:34*s, gap=small?32:49*s, xMax=Math.max(end,8);
+      const dx=(w-x0-gap)/xMax, X=k=>x0+k*dx, Y=h=>zero-h*unitY;
+      const p=v=>Number(v.toFixed(2));
+      const out=[];
+      const add=markup=>out.push(markup);
+      function line(x,y,u,v,color,thick=1,extra='') {
+        add(`<line x1="${p(x)}" y1="${p(y)}" x2="${p(u)}" y2="${p(v)}" stroke="${color}" stroke-width="${thick}" ${extra}/>`);
+      }
+      function path(d,stroke,width,fill='none',extra='') {
+        add(`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" ${extra}/>`);
+      }
+      function rect(x,y,width,h,color,extra='') {
+        add(`<rect x="${p(x)}" y="${p(y)}" width="${p(width)}" height="${p(h)}" fill="${color}" ${extra}/>`);
+      }
+      function txt(x,y,str,color,size=15,anchor='middle',font=serif,extra='') {
+        add(`<text x="${p(x)}" y="${p(y)}" fill="${color}" font-size="${p(size*s)}" font-family="${font}" text-anchor="${anchor}" ${extra}>${str}</text>`);
+      }
+      const curve=(a,b)=>{
+        const count=Math.max(16,Math.ceil(60*Math.log(b/a)));
+        let d='';
+        for(let j=0;j<=count;j++) {
+          const z=a*(b/a)**(j/count);
+          d+=`${j?'L':'M'}${p(X(z))} ${p(Y(1/z))}`;
+        }
+        return d;
+      };
+      svg.setAttribute('viewBox',`0 0 ${w} ${height}`);
+      svg.setAttribute('height',height);
+      const summary=`前 ${n} 项的矩形总面积约为 ${sum.toFixed(4)}，大于从 1 到 ${end} 的曲线下面积 ${area.toFixed(4)}。`;
+      svg.setAttribute('aria-label',summary+' 从 1 起，每次将积分上限翻倍，曲线下的面积都增加 ln 2。');
+      add(`<defs><pattern id="ha-hatch" width="${6*s}" height="${6*s}" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" x2="0" y1="0" y2="${6*s}" stroke="${amber}" stroke-width="${1.6*s}" opacity=".59"/></pattern></defs>`);
+      for(const y of [1,.5]) {
+        line(x0-3,Y(y),X(1/y),Y(y),muted,1,'stroke-dasharray="3 4" opacity=".44"');
+        txt(x0-7,Y(y)+5*s,y===1?'1':'½',muted,15,'end');
+      }
+      // Each unit rectangle is split into the integral and its excess.
+      for(let k=1;k<=n;k++) {
+        const left=X(k),right=X(k+1),top=Y(1/k);
+        const arc=curve(k,k+1);
+        const fill=arc+`L${p(right)} ${p(zero)}H${p(left)}Z`;
+        const cap=arc+`V${p(top)}H${p(left)}Z`;
+        path(fill,'none',0,water,`opacity="${Math.floor(Math.log2(k))%2===0 ? .34 : .21}"`);
+        path(cap,'none',0,amber,'opacity=".26"');
+        path(cap,'none',0,'url(#ha-hatch)');
+        if (k===1 || power(k)) line(left,top,left,zero,blue,1.15*s,'opacity=".56"');
+        else line(left,top,left,zero,muted,.85,'opacity=".48"');
+      }
+      const tail=(w-20*s-x0)/dx;
+      path(curve(.89,1),blue,2*s,'none','stroke-dasharray="4 3" opacity=".7"');
+      path(curve(end,tail),blue,2*s,'none','stroke-dasharray="5 4" opacity=".72"');
+      let stair=`M${p(X(1))} ${p(y1)}`;
+      for(let k=1;k<=n;k++) stair+=`H${p(X(k+1))}V${p(k===n?zero:Y(1/(k+1)))}`;
+      path(stair,red,2*s);
+      line(X(1),y1,X(1),zero,red,1.6*s);
+      path(curve(1,end),blue,2.65*s);
+      for(let k=1;k<=n;k++) {
+        const cx=X(k+.5), top=Y(1/k), radius=Math.min(3.15*s,dx/5);
+        if(dx>17 || k<=3 || power(k)) add(`<circle cx="${p(X(k))}" cy="${p(top)}" r="${radius}" fill="${blue}"/>`);
+        if (k===1) txt(cx,top-9*s,'1',red,17,'middle',serif,'font-weight="600"');
+        else if(dx>=s*(k>9?24:19) || (dx>14&&k<=4)) {
+          const fw=(k<10?5.8:8)*s;
+          txt(cx,top-24*s,'1',red,14);
+          line(cx-fw,top-20*s,cx+fw,top-20*s,red,1.1*s);
+          txt(cx,top-7*s,k,red,14);
+        }
+      }
+      const labelX=X(1)+17*s;
+      line(X(.91)+2*s,Y(1/.91),labelX-4*s,16*s,blue,1.25*s);
+      txt(labelX,20*s,'<tspan font-style="italic">y</tspan> = 1/<tspan font-style="italic">x</tspan>',blue,18,'start');
+      // Axes, including the actual right endpoint of the integral.
+      line(x0,zero+2,x0,12*s,ink,1.3*s);
+      line(x0,zero,w-8*s,zero,ink,1.3*s);
+      path(`M${x0-4*s} ${20*s}L${x0} ${12*s}L${x0+4*s} ${20*s}`,ink,1.35*s);
+      path(`M${w-16*s} ${zero-4*s}L${w-8*s} ${zero}L${w-16*s} ${zero+4*s}`,ink,1.35*s);
+      txt(x0-10*s,18*s,'y',ink,18,'middle',serif,'font-style="italic"');
+      txt(w-9*s,zero+20*s,'x',ink,18,'middle',serif,'font-style="italic"');
+      if(dx>=16)txt(x0-5,zero+18*s,0,muted,13,'end');
+      const ticks=[end,1];
+      for(let k=2;k<=xMax;k*=2) if(ticks.every(t=>Math.abs(t-k)*dx>20*s)) ticks.push(k);
+      const every=dx>=21*s ? 1 : dx>=11*s ? 2 : 4;
+      for(let k=every;k<xMax;k+=every) if(ticks.every(t=>Math.abs(t-k)*dx>20*s)) ticks.push(k);
+      for(const k of ticks) {
+        line(X(k),zero,X(k),zero+4*s,ink,1.05);
+        txt(X(k),zero+20*s,k,k===end?blue:ink,15,'middle',serif,k===end?'font-weight="bold"':'');
+      }
+      // Equal areas on successive doubling intervals. Combine only when needed for labels.
+      const groups=Math.floor(Math.log2(end));
+      let first=1;
+      while(first<groups && (2**first-1)*dx<(first===1?30:48)*s) first++;
+      const bracket=(a,b,label)=>{
+        const x=X(a)+1.8*s, y=zero+28*s, x2=X(b)-1.8*s, mid=(x+x2)/2;
+        path(`M${x} ${y}v${5*s}H${mid-4*s}l${4*s} ${4*s}l${4*s} ${-4*s}H${x2}v${-5*s}`,blue,1.3*s);
+        txt(mid,y+27*s,label,blue,15);
+      };
+      if((2**first-1)*dx>=30*s) bracket(1,2**first,first===1?'ln 2':first+' ln 2');
+      else if(first===1) txt((X(1)+X(2))/2,zero+47*s,'ln 2',blue,14);
+      for(let m=first;m<groups;m++) bracket(2**m,2**(m+1),'ln 2');
+      if(!power(end) && (end-2**groups)*dx>=55*s) bracket(2**groups,end,`ln (${end}/${2**groups})`);
+      // Same, fixed scale for both horizontal lengths at all values of n.
+      const r=w-(small?9:19)*s;
+      const l=Math.max(X(3)+6*s,w*.423);
+      const barWidth=r-l, scale=barWidth/totals[31];
+      function measure(y,label,formula,value,which,tint,breaks) {
+        const h=13*s;
+        txt(l,y,label,ink,small?12.5:14,'start',sans,'font-weight="500"');
+        if (barWidth>173*s) txt(l+(small?71:80)*s,y,formula,which,16,'start');
+        txt(r,y,`${value.toFixed(4)}`,which,small?16:19,'end',serif,'font-weight="600"');
+        const top=y+9*s;
+        rect(l,top,value*scale,h,tint,'opacity=".86"');
+        for(let j=0;j<breaks.length;j++) {
+          const z=breaks[j], mark= Math.min(1.35*s,((breaks[j+1]??value)-z)*scale*.28);
+          line(l+scale*z,top,l+scale*z,top+h,bg,mark);
+        }
+      }
+      measure(39*s,'矩形总面积','<tspan font-style="italic">H</tspan>'+sub(n),sum,red,amber,totals.slice(1,n));
+      measure(94*s,'曲线下面积','ln '+end,area,blue,water,Array.from({length:Math.ceil(Math.log2(end))-1},(_,j)=>(j+1)*Math.LN2));
+      for(let k=1;k<=n;k++) {
+        const details=`第 ${k} 项 · 矩形 ${ (1/k).toFixed(4) }，曲线下 ${Math.log1p(1/k).toFixed(4)}`;
+        rect(X(k),Y(1/k),dx,unitY/k,'transparent',`class="ha-hit" data-k="${k}" data-tooltip="${details}"`);
+      }
+      svg.innerHTML=out.join('');
+      root.querySelector('.ha-count').textContent=`n = ${n}`;
+      root.querySelector('.ha-span').textContent=`积分区间 [1, ${end}]`;
+      root.querySelector('.ha-reading').textContent=summary;
+      knob.setAttribute('aria-valuetext',`${n} 项，积分上限 ${end}`);
+    }
+    knob.addEventListener('input',draw);
+    draw();
+    new ResizeObserver(()=>{
+      if(lastWidth!==Math.floor(svg.getBoundingClientRect().width)) requestAnimationFrame(draw);
+    }).observe(svg);
+  })();
+  </script>
+</section>
+
+    </div>
+    <section class="proof" aria-label="面积比较与发散证明">
+      <section class="point">
+        <h2 class="warm"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 21V4h8v9h7v4h7v4M2 21h22"/></svg>矩形面积更大</h2>
+        <p>第 <span class="mathtext"><i>k</i></span> 个矩形宽为 1，高为 <span class="mathtext">1/<i>k</i></span>。曲线从左上角向右下降，橙色斜线标出多出的面积。</p>
+        <div class="equation" aria-label="每个矩形的面积大于相应区间的积分">
+          <math display="block"><mstyle class="warm"><mfrac><mn>1</mn><mi data-low>k</mi></mfrac></mstyle><mo>&gt;</mo><mstyle class="cool"><msubsup><mo>∫</mo><mi data-low>k</mi><mrow data-high><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width=".14em"/><mi mathvariant="normal">d</mi><mi>x</mi></mstyle></math>
+          <span class="number" id="localValues"></span>
+        </div>
+      </section>
+      <section class="point">
+        <h2 class="cool"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 3c1 12 6 16 22 18M2 24h22M2 3v21M9 16v8M23 21v3"/></svg>上限每翻一倍，面积增加 <span class="mathtext">ln 2</span></h2>
+        <p>从 1 到 2、从 2 到 4、从 4 到 8，每段都更宽、更矮，曲线下的面积却一样大。</p>
+        <div class="equation">
+          <math display="block"><msubsup><mo>∫</mo><mi>a</mi><mrow><mn>2</mn><mi>a</mi></mrow></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width=".14em"/><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mi>ln</mi><mspace width=".18em"/><mfrac><mrow><mn>2</mn><mi>a</mi></mrow><mi>a</mi></mfrac><mo>=</mo><mstyle class="cool"><mi>ln</mi><mspace width=".18em"/><mn>2</mn></mstyle></math>
+          <span class="number">(<i>a</i> &gt; 0)</span>
+        </div>
+      </section>
+    </section>
+  </div>
+  <footer class="result">
+    <div class="conclusion">
+      <math display="block" class="warm sumExpand"><msub><mi>H</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mn>1</mn><mi>k</mi></mfrac></math>
+      <math class="warm short"><msub><mi>H</mi><mi>n</mi></msub></math>
+      <math display="block"><mo>&gt;</mo><mspace width=".16em"/><mstyle class="cool"><msubsup><mo>∫</mo><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width=".14em"/><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mi>ln</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></math>
+      <span class="tends"><span><i>n</i> → ∞</span></span><math><mo>+</mo><mi>∞</mi></math>
+    </div>
+    <div class="verdict"><span class="implication">⇒</span>调和级数发散</div>
+  </footer>
+</main>
+<script>
+(() => {
+ const root=document.getElementById('harmonic-lower-bound');
+ const range=root.querySelector('input');
+ const twice=document.getElementById('twice');
+ const note=document.getElementById('localValues');
+ const graph=root.querySelector('.ha-plot');
+ function inspect(k) {
+   document.querySelectorAll('[data-low]').forEach(el=>el.textContent=k || 'k');
+   const high=document.querySelector('[data-high]');
+   high.innerHTML=k ? `<mn>${k+1}</mn>` : '<mi>k</mi><mo>+</mo><mn>1</mn>';
+   note.textContent=k ? `(${(1/k).toFixed(3)} > ${Math.log1p(1/k).toFixed(3)})` : '';
+ }
+ function sync() {
+   const n=range.valueAsNumber;
+   twice.textContent=n>15?'回到前 7 项':'上限翻倍';
+   twice.setAttribute('aria-label',n>15?'回到前 7 项':`积分上限翻倍到 ${2*(n+1)}，显示前 ${2*n+1} 项`);
+   inspect(null);
+ }
+ twice.addEventListener('click',()=>{
+   const k=range.valueAsNumber;
+   range.value=k>15?7:2*k+1;
+   range.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ range.addEventListener('input',sync);
+ graph.addEventListener('pointerover',e=>{ if(e.target.dataset.k)inspect(Number(e.target.dataset.k)); });
+ graph.addEventListener('pointerleave',()=>inspect(null));
+ sync();
+})();
+</script>
+</body>
+</html>
