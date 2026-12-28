@@ -1,0 +1,752 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\usepackage[margin=19mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={作业13：习题11详细解答}}
+\definecolor{ink}{HTML}{163A5F}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=15pt,afterskip=9pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 高等数学\quad 作业13}
+\fancyhead[R]{\small 习题11\quad 级数}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 作业13：习题11详细解答}
+\end{center}\vspace{3mm}
+
+按作业清单完成第3、4、5、6、7、8、9、10题，包含全部小题。各级数的求和下标按原题书写；改变有限个初始项不影响敛散性。
+
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第3题}{q3}
+\section*{3．判断敛散性，并求收敛级数的和}
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} 考察 $\displaystyle\sum_{n=1}^{\infty}\frac{3^n+(-2)^n}{6^n}$。
+
+拆成两个收敛的等比级数：
+
+\[
+\sum_{n=1}^{\infty}\frac{3^n+(-2)^n}{6^n}
+=\sum_{n=1}^{\infty}\left(\frac12\right)^n
++\sum_{n=1}^{\infty}\left(-\frac13\right)^n
+=\frac{1/2}{1-1/2}+\frac{-1/3}{1+1/3}
+=\boxed{\frac34}.
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} 考察 $\displaystyle\sum_{n=1}^{\infty}\ln\frac{n}{n+1}$。
+
+前 $N$ 项和为
+
+\[
+S_N=\ln\prod_{n=1}^N\frac{n}{n+1}
+=-\ln(N+1)\longrightarrow-\infty.
+\]
+
+故级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} 考察 $\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+2)}$。
+
+利用裂项
+
+\[
+\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right),
+\]
+
+得到
+
+\[
+S_N=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right)
+\longrightarrow\boxed{\frac34}.
+\]
+
+故级数收敛，和为 $3/4$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} 考察 $\displaystyle\sum_{n=1}^{\infty}\frac{2^n}{n}$。
+
+由 $2^n\ge n$，有 $2^n/n\ge1$，通项不趋于 $0$。故级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（5）} 考察 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{2n+1}$。
+
+因为
+
+\[
+\lim_{n\to\infty}\frac{n}{2n+1}=\frac12\ne0,
+\]
+
+故级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（6）} 考察 $\displaystyle\sum_{n=1}^{\infty}\left(\frac{n}{n+1}\right)^n$。
+
+因为
+
+\[
+\left(\frac{n}{n+1}\right)^n
+=\left(1+\frac1n\right)^{-n}\longrightarrow e^{-1}\ne0,
+\]
+
+故级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（7）} 考察 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{(n+1)(n+2)(n+3)}$。
+
+裂项得
+
+\[
+\frac{n}{(n+1)(n+2)(n+3)}
+=-\frac1{2(n+1)(n+2)}+\frac3{2(n+2)(n+3)}.
+\]
+
+再利用 $1/[k(k+1)]=1/k-1/(k+1)$，得
+
+\[
+\begin{aligned}
+S_N&=-\frac12\left(\frac12-\frac1{N+2}\right)
++\frac32\left(\frac13-\frac1{N+3}\right)\\
+&=\frac14+\frac1{2(N+2)}-\frac3{2(N+3)}
+\longrightarrow\boxed{\frac14}.
+\end{aligned}
+\]
+
+故级数收敛，和为 $1/4$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（8）} 考察 $\displaystyle\sum_{n=1}^{\infty}(\sqrt{n+2}-2\sqrt{n+1}+\sqrt n)$。
+
+把通项写成相邻差分之差：
+
+\[
+\sqrt{n+2}-2\sqrt{n+1}+\sqrt n
+=(\sqrt{n+2}-\sqrt{n+1})-(\sqrt{n+1}-\sqrt n).
+\]
+
+于是
+
+\[
+S_N=\sqrt{N+2}-\sqrt{N+1}-(\sqrt2-1)
+=\frac1{\sqrt{N+2}+\sqrt{N+1}}+1-\sqrt2.
+\]
+
+令 $N\to\infty$，级数收敛，且和为 $\boxed{1-\sqrt2}$。
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第4题}{q4}
+\section*{4．级数相加与敛散性}
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{第一问：一个级数收敛、另一个发散，则它们的和级数发散。}
+
+不妨设 $\sum a_n$ 收敛、$\sum b_n$ 发散。记
+
+\[
+A_N=\sum_{n=1}^Na_n,\qquad B_N=\sum_{n=1}^Nb_n,\qquad
+C_N=\sum_{n=1}^N(a_n+b_n)=A_N+B_N.
+\]
+
+若和级数收敛，则 $A_N$、$C_N$ 都有有限极限，于是 $B_N=C_N-A_N$ 也有有限极限，与 $\sum b_n$ 发散矛盾。故和级数必发散。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{第二问：两个级数都发散，和级数是否一定发散？}
+
+答案是 $\boxed{\text{不一定}}$。取 $a_n=1$、$b_n=-1$，则 $\sum a_n$、$\sum b_n$ 都发散，但
+
+\[
+\sum_{n=1}^{\infty}(a_n+b_n)=\sum_{n=1}^{\infty}0=0
+\]
+
+收敛。而取 $a_n=b_n=1$，和级数又发散。因此两个发散级数相加，既可能收敛，也可能发散。
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第5题}{q5}
+\section*{5．用比较判别法或其极限形式判敛}
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} $\displaystyle\sum_{n=1}^{\infty}\frac1{\ln(n+1)}$。
+
+由 $\ln(1+x)\le x$（$x>0$），有
+
+\[
+\frac1{\ln(n+1)}\ge\frac1n.
+\]
+
+调和级数 $\sum1/n$ 发散，故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} $\displaystyle\sum_{n=1}^{\infty}\sin\frac\pi{2^n}$。
+
+因为
+
+\[
+0\le\sin\frac\pi{2^n}\le\frac\pi{2^n},
+\]
+
+而 $\sum\pi/2^n$ 收敛，故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} $\displaystyle\sum_{n=1}^{\infty}\frac1{\sqrt{n(n^2+1)}}$。
+
+因为
+
+\[
+0<\frac1{\sqrt{n(n^2+1)}}\le\frac1{n^{3/2}},
+\]
+
+而 $p$ 级数 $\sum1/n^{3/2}$ 收敛，故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} $\displaystyle\sum_{n=1}^{\infty}\frac{\arctan n}{n}$。
+
+与调和级数作极限比较：
+
+\[
+\lim_{n\to\infty}\frac{(\arctan n)/n}{1/n}
+=\lim_{n\to\infty}\arctan n=\frac\pi2\in(0,+\infty).
+\]
+
+故原级数与调和级数同敛散，因此 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（5）} $\displaystyle\sum_{n=1}^{\infty}\frac1{n\sqrt[n]{n}}$。
+
+由 $\sqrt[n]{n}=e^{(\ln n)/n}\to1$，有
+
+\[
+\lim_{n\to\infty}\frac{1/(n\sqrt[n]{n})}{1/n}
+=\lim_{n\to\infty}n^{-1/n}=1.
+\]
+
+与调和级数极限比较，故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（6）} $\displaystyle\sum_{n=1}^{\infty}\ln^2\left(1+\frac1{n\sqrt[n]{n}}\right)$。
+
+利用 $0<\ln(1+t)\le t$ 和 $\sqrt[n]{n}\ge1$，得
+
+\[
+0\le\ln^2\left(1+\frac1{n\sqrt[n]{n}}\right)
+\le\frac1{n^2(\sqrt[n]{n})^2}\le\frac1{n^2}.
+\]
+
+因为 $\sum1/n^2$ 收敛，故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（7）} $\displaystyle\sum_{n=1}^{\infty}\frac{a^n}{1+a^{2n}}$，$a>0$。
+
+当 $0<a<1$ 时，$0<a^n/(1+a^{2n})\le a^n$，与收敛等比级数比较，原级数收敛。
+
+当 $a=1$ 时，通项恒为 $1/2$，原级数发散。
+
+当 $a>1$ 时，
+
+\[
+\frac{a^n}{1+a^{2n}}=\frac{a^{-n}}{1+a^{-2n}}\le a^{-n},
+\]
+
+而 $\sum a^{-n}$ 收敛，所以原级数收敛。结论为
+
+\[
+\boxed{a\ne1\text{ 时收敛；}\quad a=1\text{ 时发散。}}
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（8）} $\displaystyle\sum_{n=1}^{\infty}(\sqrt[n]{n}-1)$。
+
+由 $e^t\ge1+t$，有
+
+\[
+\sqrt[n]{n}-1=e^{(\ln n)/n}-1\ge\frac{\ln n}{n}\ge\frac1n
+\qquad(n\ge3).
+\]
+
+与调和级数比较，故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第6题}{q6}
+\section*{6．用比值判别法或根值判别法判敛}
+
+以下以 $u_n$ 表示所讨论级数的通项。比值或根值极限小于 $1$ 时收敛，大于 $1$ 时发散；等于 $1$ 时须另作判断。
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} $\displaystyle\sum_{n=1}^{\infty}\frac{n^3}{3^n}$。
+
+\[
+\lim_{n\to\infty}\frac{u_{n+1}}{u_n}
+=\lim_{n\to\infty}\frac13\left(1+\frac1n\right)^3
+=\frac13<1.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} $\displaystyle\sum_{n=1}^{\infty}\frac{(2n-1)!!}{n!}$。
+
+其中 $(2n-1)!!=1\cdot3\cdots(2n-1)$。有
+
+\[
+\frac{u_{n+1}}{u_n}=\frac{2n+1}{n+1}\longrightarrow2>1.
+\]
+
+故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} $\displaystyle\sum_{n=1}^{\infty}\frac{n^{n+1}}{(n+1)!}$。
+
+\[
+\frac{u_{n+1}}{u_n}
+=\frac{(n+1)^{n+2}}{(n+2)n^{n+1}}
+=\frac{n+1}{n+2}\left(1+\frac1n\right)^{n+1}
+\longrightarrow e>1.
+\]
+
+故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} $\displaystyle\sum_{n=1}^{\infty}n\tan\frac\pi{2^{n+1}}$。
+
+记 $t_n=\pi/2^{n+1}\to0$。由 $\tan t\sim t$，得
+
+\[
+\frac{u_{n+1}}{u_n}
+=\frac{n+1}{n}\frac{\tan(t_n/2)}{\tan t_n}
+\longrightarrow\frac12<1.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（5）} $\displaystyle\sum_{n=1}^{\infty}\frac{a^n}{\ln(n+1)}$，$a>0$。
+
+\[
+\frac{u_{n+1}}{u_n}
+=a\frac{\ln(n+1)}{\ln(n+2)}\longrightarrow a.
+\]
+
+故 $0<a<1$ 时收敛，$a>1$ 时发散。当 $a=1$ 时，原级数就是第5（1）题，仍然发散。所以
+
+\[
+\boxed{0<a<1\text{ 时收敛；}\quad a\ge1\text{ 时发散。}}
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（6）} $\displaystyle\sum_{n=1}^{\infty}\frac1{\ln^n(n+1)}$。
+
+用根值判别法：
+
+\[
+\sqrt[n]{u_n}=\frac1{\ln(n+1)}\longrightarrow0<1.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（7）} $\displaystyle\sum_{n=1}^{\infty}(\sqrt[n]{3}-1)^n$。
+
+\[
+\sqrt[n]{u_n}=\sqrt[n]{3}-1\longrightarrow0<1.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（8）} $\displaystyle\sum_{n=1}^{\infty}3^n\left(\frac{n}{n+1}\right)^{n^2}$。
+
+\[
+\sqrt[n]{u_n}=3\left(\frac{n}{n+1}\right)^n
+\longrightarrow\frac3e>1.
+\]
+
+故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（9）} $\displaystyle\sum_{n=1}^{\infty}\left(2n\arcsin\frac1n\right)^{n/2}$。
+
+由 $\arcsin t\sim t$，得
+
+\[
+\sqrt[n]{u_n}=\sqrt{2n\arcsin\frac1n}\longrightarrow\sqrt2>1.
+\]
+
+故原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（10）} $\displaystyle\sum_{n=1}^{\infty}\left(\frac{a_n}{b}\right)^n$，其中 $a_n\to a$，$a,b>0$，$a\ne b$。
+
+对绝对值使用根值判别法：
+
+\[
+\sqrt[n]{|u_n|}=\frac{|a_n|}{b}\longrightarrow\frac ab.
+\]
+
+因此
+
+\[
+\boxed{a<b\text{ 时绝对收敛；}\quad a>b\text{ 时发散。}}
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第7题}{q7}
+\section*{7．用积分判别法判敛}
+
+每题先检验对应函数在某个尾区间内连续、非负、单调递减，再考察其反常积分。这里算出的反常积分值用于判敛，不是级数的和。
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} $\displaystyle\sum_{n=1}^{\infty}\frac{\ln n}{n}$。
+
+取 $f(x)=\ln x/x$。当 $x\ge3$ 时，$f(x)>0$ 且
+
+\[
+f'(x)=\frac{1-\ln x}{x^2}<0.
+\]
+
+又
+
+\[
+\int_3^R\frac{\ln x}{x}\,dx
+=\frac12(\ln R)^2-\frac12(\ln3)^2\longrightarrow+\infty.
+\]
+
+所以由积分判别法，原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} $\displaystyle\sum_{n=1}^{\infty}ne^{-n^2}$。
+
+取 $f(x)=xe^{-x^2}$。当 $x\ge1$ 时，$f(x)>0$ 且
+
+\[
+f'(x)=(1-2x^2)e^{-x^2}<0.
+\]
+
+而
+
+\[
+\int_1^{\infty}xe^{-x^2}\,dx
+=\left[-\frac12e^{-x^2}\right]_1^{\infty}
+=\frac1{2e}<\infty.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} $\displaystyle\sum_{n=1}^{\infty}\frac{\arctan n}{n^2+1}$。
+
+取 $f(x)=\arctan x/(1+x^2)$。当 $x\ge1$ 时，$f(x)>0$，并且
+
+\[
+f'(x)=\frac{1-2x\arctan x}{(1+x^2)^2}<0,
+\]
+
+因为 $2x\arctan x\ge\pi/2>1$。又
+
+\[
+\int_1^{\infty}\frac{\arctan x}{1+x^2}\,dx
+=\left[\frac12(\arctan x)^2\right]_1^{\infty}
+=\frac{3\pi^2}{32}<\infty.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} $\displaystyle\sum_{n=3}^{\infty}\frac{\ln(\ln n)}{n\ln n}$。
+
+取 $f(x)=\ln(\ln x)/(x\ln x)$。在 $x\ge A=e^e$ 上，$f(x)>0$，且
+
+\[
+f'(x)=\frac{1-(\ln x+1)\ln(\ln x)}{x^2(\ln x)^2}<0.
+\]
+
+考察反常积分：
+
+\[
+\int_A^R\frac{\ln(\ln x)}{x\ln x}\,dx
+=\frac12[\ln(\ln R)]^2-\frac12[\ln(\ln A)]^2
+\longrightarrow+\infty.
+\]
+
+由积分判别法，原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第8题}{q8}
+\section*{8．利用级数收敛的必要条件证明极限}
+
+级数 $\sum u_n$ 收敛的必要条件是 $u_n\to0$。本题先构造以所求表达式为通项的收敛级数，再使用该必要条件。
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} 证明 $\displaystyle\lim_{n\to\infty}\frac{a^n}{n!}=0$，$a>0$。
+
+考察正项级数 $\sum_{n=1}^{\infty}a^n/n!$。其通项比值为
+
+\[
+\frac{a^{n+1}/(n+1)!}{a^n/n!}=\frac a{n+1}\longrightarrow0<1.
+\]
+
+由比值判别法，此级数收敛。因此由级数收敛的必要条件，
+
+\[
+\boxed{\lim_{n\to\infty}\frac{a^n}{n!}=0}.
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} 证明 $\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}=0$。
+
+考察正项级数 $\sum_{n=1}^{\infty}n!/n^n$。其通项比值为
+
+\[
+\frac{(n+1)!/(n+1)^{n+1}}{n!/n^n}
+=\left(\frac n{n+1}\right)^n\longrightarrow e^{-1}<1.
+\]
+
+由比值判别法，此级数收敛。因此
+
+\[
+\boxed{\lim_{n\to\infty}\frac{n!}{n^n}=0}.
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第9题}{q9}
+\section*{9．用适当的方法判断敛散性}
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} $\displaystyle\sum_{n=1}^{\infty}\frac{1+2^n}{1+3^n}$。
+
+与等比级数 $\sum(2/3)^n$ 作极限比较：
+
+\[
+\lim_{n\to\infty}\frac{(1+2^n)/(1+3^n)}{(2/3)^n}
+=\lim_{n\to\infty}\frac{1+2^{-n}}{1+3^{-n}}=1.
+\]
+
+故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} $\displaystyle\sum_{n=1}^{\infty}2^n\sin\frac\pi{3^n}$。
+
+因为
+
+\[
+0\le2^n\sin\frac\pi{3^n}\le\pi\left(\frac23\right)^n,
+\]
+
+而右边对应的等比级数收敛，故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} $\displaystyle\sum_{n=1}^{\infty}\frac{(n!)^2}{(n+1)n^2}$。
+
+记通项为 $u_n$，则
+
+\[
+\frac{u_{n+1}}{u_n}
+=\frac{((n+1)!)^2}{(n+2)(n+1)^2}\cdot\frac{(n+1)n^2}{(n!)^2}
+=\frac{(n+1)n^2}{n+2}\longrightarrow+\infty>1.
+\]
+
+故由比值判别法，原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} $\displaystyle\sum_{n=1}^{\infty}\frac{\sin^2n}{n\sqrt n}$。
+
+因为
+
+\[
+0\le\frac{\sin^2n}{n\sqrt n}\le\frac1{n^{3/2}},
+\]
+
+由比较判别法，原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（5）} $\displaystyle\sum_{n=1}^{\infty}\frac{n^{n+1/n}}{(n+1/n)^n}$。
+
+通项化为
+
+\[
+u_n=\frac{n^{1/n}}{(1+1/n^2)^n}.
+\]
+
+这里 $n^{1/n}\to1$；又
+
+\[
+0\le n\ln\left(1+\frac1{n^2}\right)\le\frac1n\longrightarrow0,
+\]
+
+所以 $(1+1/n^2)^n\to1$。因此 $u_n\to1\ne0$，原级数 $\boxed{\text{发散}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（6）} $\displaystyle\sum_{n=1}^{\infty}\sqrt n\left(1-\cos\frac\pi n\right)$。
+
+利用 $0\le1-\cos t\le t^2/2$，有
+
+\[
+0\le\sqrt n\left(1-\cos\frac\pi n\right)
+\le\sqrt n\cdot\frac{\pi^2}{2n^2}
+=\frac{\pi^2}{2n^{3/2}}.
+\]
+
+故由比较判别法，原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（7）} $\displaystyle\sum_{n=1}^{\infty}\frac1{2^{\sqrt n}}$。
+
+将正项按 $m^2\le n<(m+1)^2$ 分组。第 $m$ 组有 $2m+1$ 项，且 $\sqrt n\ge m$，所以
+
+\[
+\sum_{n=m^2}^{(m+1)^2-1}\frac1{2^{\sqrt n}}
+\le\frac{2m+1}{2^m}.
+\]
+
+而 $\sum_{m=1}^{\infty}(2m+1)/2^m$ 收敛，因为其通项比值趋于 $1/2$。由此原级数的部分和有界，故原级数 $\boxed{\text{收敛}}$。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（8）} $\displaystyle\sum_{n=1}^{\infty}\left(\frac{an}{n+1}\right)^n$，$a>0$。
+
+由根值判别法，
+
+\[
+\sqrt[n]{u_n}=\frac{an}{n+1}\longrightarrow a.
+\]
+
+故 $0<a<1$ 时收敛，$a>1$ 时发散。当 $a=1$ 时，
+
+\[
+u_n=\left(\frac n{n+1}\right)^n\longrightarrow e^{-1}\ne0,
+\]
+
+仍然发散。因此
+
+\[
+\boxed{0<a<1\text{ 时收敛；}\quad a\ge1\text{ 时发散。}}
+\]
+
+\end{minipage}\par\addvspace{8pt}
+\Needspace{12\baselineskip}
+\pdfbookmark[1]{第10题}{q10}
+\section*{10．证明题}
+
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（1）} 若 $a_n\ge0$，且 $\sum a_n$ 收敛，证明 $\sum a_n^2$ 收敛。
+
+由 $\sum a_n$ 收敛，得 $a_n\to0$，所以存在 $N$，使 $n\ge N$ 时 $0\le a_n\le1$。于是
+
+\[
+0\le a_n^2\le a_n\qquad(n\ge N).
+\]
+
+由比较判别法，$\sum a_n^2$ 收敛。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（2）} 若 $a_n\ge0$，且数列 $\{na_n\}$ 收敛，证明 $\sum a_n^2$ 收敛。
+
+收敛数列有界，故存在常数 $M>0$，使 $|na_n|\le M$ 对所有 $n$ 成立。因此
+
+\[
+0\le a_n^2\le\frac{M^2}{n^2}.
+\]
+
+因为 $\sum1/n^2$ 收敛，由比较判别法，$\sum a_n^2$ 收敛。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（3）} 若 $a_n,b_n\ge0$，且 $\sum a_n$、$\sum b_n$ 都收敛，证明 $\sum a_nb_n$、$\sum(a_n+b_n)^2$ 收敛。
+
+由（1），$\sum a_n^2$ 和 $\sum b_n^2$ 均收敛。再利用
+
+\[
+0\le a_nb_n\le\frac{a_n^2+b_n^2}{2},\qquad
+0\le(a_n+b_n)^2\le2(a_n^2+b_n^2),
+\]
+
+由比较判别法，$\sum a_nb_n$ 与 $\sum(a_n+b_n)^2$ 都收敛。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（4）} 若 $a_n\ge0$，且 $\sum a_n^2$ 收敛，证明 $\sum a_n/n$ 收敛。
+
+由 $2uv\le u^2+v^2$，取 $u=a_n$、$v=1/n$，得
+
+\[
+0\le\frac{a_n}{n}\le\frac12\left(a_n^2+\frac1{n^2}\right).
+\]
+
+右边对应的级数收敛，故由比较判别法，$\sum a_n/n$ 收敛。
+
+\end{minipage}\par\addvspace{8pt}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+\textbf{（5）} 若数列 $\{na_n\}$ 收敛，且级数 $\sum_{n=1}^{\infty}n(a_n-a_{n-1})$ 收敛（$a_0=0$），证明 $\sum a_n$ 收敛。
+
+设
+
+\[
+S_N=\sum_{n=1}^Na_n,\qquad T_N=\sum_{n=1}^Nn(a_n-a_{n-1}).
+\]
+
+对有限和错位相减：
+
+\[
+\begin{aligned}
+T_N&=\sum_{n=1}^Nna_n-\sum_{n=1}^Nna_{n-1}\\
+&=Na_N-\sum_{n=1}^{N-1}a_n\\
+&=(N+1)a_N-S_N.
+\end{aligned}
+\]
+
+由题设，记 $Na_N\to L$、$T_N\to T$。又因 $Na_N$ 有界，有 $a_N\to0$，故
+
+\[
+S_N=(N+1)a_N-T_N=Na_N+a_N-T_N\longrightarrow L-T.
+\]
+
+所以 $S_N$ 有有限极限，即 $\boxed{\sum_{n=1}^{\infty}a_n\text{ 收敛}}$。
+\end{minipage}\par\addvspace{8pt}
+\end{document}

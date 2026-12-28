@@ -6,6 +6,16 @@ tmp/
 # Microsoft Office lock files
 ~$*
 
+# Homework LaTeX build files
+/作业/*.aux
+/作业/*.log
+/作业/*.out
+/作业/*.toc
+/作业/*.synctex.gz
+/作业/*.xdv
+/作业/*.fls
+/作业/*.fdb_latexmk
+
 # Math competition notes: LaTeX build files
 /数学竞赛复习资料/latex/*.aux
 /数学竞赛复习资料/latex/*.log
