@@ -6,6 +6,10 @@ tmp/
 # Microsoft Office lock files
 ~$*
 
+# Local homework LaTeX sources
+/作业/作业12.tex
+/作业/作业13.tex
+
 # Homework LaTeX build files
 /作业/*.aux
 /作业/*.log
