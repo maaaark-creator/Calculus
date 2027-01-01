@@ -1,5 +1,8 @@
 # Calculus I · Autumn 2026
 
+**所有quiz，作业成绩都已登入blackboard，有错误或者遗漏请及时与我联系**
+
+
 **Homework Solutions · Review Notes · Tutorial Slides**
 
 - **Instructor:** Prof. Sun Wei
@@ -8,8 +11,6 @@
 ## Acknowledgments
 
 Special thanks to **Prof. Wang Qiang** for his inspiration and foundational work, on which much of this material is based.
-
-**所有quiz，作业成绩都已登入blackboard，有错误或者遗漏请及时与我联系**
 
 ## Usage Notice · 使用说明
 
